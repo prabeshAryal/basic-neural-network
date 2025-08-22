@@ -46,7 +46,7 @@ if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
 
 Write-Host "Compiling $src -> $out with debug symbols..."
 
-$gccArgs = "-g -O0 -o $out $src -lm".Split(' ')
+$gccArgs = "-g -O0 -o $out $src lib/example.c -Iinclude -lm".Split(' ')
 
 
 $compile = & $gccPath $gccArgs 2>&1
