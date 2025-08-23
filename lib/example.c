@@ -54,9 +54,9 @@ void destroy_network(NeuralNetwork* nn) {
     }
 }
 
-// Forward pass through the network
+// Forward pass through the network (single sample)
 void forward_pass(NeuralNetwork* nn, double* input) {
-    // Calculate hidden layer
+    // Hidden layer: z = x * W + b   (we store W as input-major: i * hidden + h)
     for (int h = 0; h < nn->hidden_size; h++) {
         double sum = nn->hidden_bias[h];
         for (int i = 0; i < nn->input_size; i++) {
@@ -64,8 +64,7 @@ void forward_pass(NeuralNetwork* nn, double* input) {
         }
         nn->hidden_layer[h] = sigmoid(sum);
     }
-    
-    // Calculate output layer
+    // Output layer: y = h * W + b (W stored as hidden-major: h * output + o)
     for (int o = 0; o < nn->output_size; o++) {
         double sum = nn->output_bias[o];
         for (int h = 0; h < nn->hidden_size; h++) {
@@ -75,7 +74,7 @@ void forward_pass(NeuralNetwork* nn, double* input) {
     }
 }
 
-// Simple training with gradient descent
+// Simple training with gradient descent (online, one sample)
 void train_network(NeuralNetwork* nn, double* input, double* target, double learning_rate) {
     // Forward pass
     forward_pass(nn, input);
@@ -97,7 +96,7 @@ void train_network(NeuralNetwork* nn, double* input, double* target, double lear
         hidden_error[h] = error * nn->hidden_layer[h] * (1.0 - nn->hidden_layer[h]);
     }
     
-    // Update output weights and biases
+    // Update output weights and biases (gradient ascent on error derivative; sign chosen for learning direction)
     for (int h = 0; h < nn->hidden_size; h++) {
         for (int o = 0; o < nn->output_size; o++) {
             nn->weights_ho[h * nn->output_size + o] += learning_rate * output_error[o] * nn->hidden_layer[h];

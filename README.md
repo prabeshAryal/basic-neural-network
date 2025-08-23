@@ -13,7 +13,14 @@ This project demonstrates a simple feedforward neural network implemented in C, 
 
 
 ## Project Structure
-- `main.c` — Entry point and example usage
+```
+bin/                 # Built executables (generated)
+include/             # Public headers (e.g., example.h / neural net API)
+lib/                 # Source implementing the neural network
+scripts/             # Helper scripts (compiler.ps1)
+main.c               # XOR demo / CLI entry
+README.md            # This file
+```
 
 ## How It Works
 1. **Initialization:**
@@ -26,32 +33,48 @@ This project demonstrates a simple feedforward neural network implemented in C, 
 4. **Training:**
 	- Loop over training data, update weights, and monitor loss
 
-## Example Usage
-```c
-// Example: Create a network, train on XOR data, and print results
-// ...implement in main.c...
+## Example (XOR) Demo
+The current `main.c` trains a 2-3-1 network on XOR. Adjustable parameters:
+
+```
+--epochs N   Number of training epochs (default 5000)
+--lr LR      Learning rate (default 0.5)
 ```
 
-## Building & Running
-You can compile the project using GCC or any C compiler. Example (with GCC):
+Example run (after build):
+```
+bin\neuralnet.exe --epochs 8000 --lr 0.3
+```
 
-```sh
-# Compile
 gcc -o neuralnet main.c network.c utils.c -lm
-
-# Run
-./neuralnet
+## Building & Running
+Preferred (PowerShell):
 ```
+./scripts/compiler.ps1
+```
+This compiles `main.c` + `lib/example.c` and places the executable in `bin/` then runs it.
 
-Or use the provided Makefile/build script for convenience.
+Manual GCC example (Windows PowerShell, adjust gcc path if needed):
+```
+gcc -g -O0 -Iinclude -o bin/neuralnet.exe main.c lib/example.c -lm
+bin\neuralnet.exe
+```
 
 ## Learning Resources
 - [Neural Networks and Deep Learning (Book)](http://neuralnetworksanddeeplearning.com/)
 - [Wikipedia: Artificial Neural Network](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
+## Next Steps / Ideas
+- Add support for multiple hidden layers.
+- Implement different activation functions (ReLU, tanh, leaky ReLU).
+- Switch loss to cross-entropy for binary classification.
+- Add mini-batch training and shuffle data each epoch.
+- Implement weight saving/loading to a file.
+- Add gradient checking for debugging.
+
 ## Notes
-- This project is for educational purposes. For real-world applications, consider using established libraries like TensorFlow or PyTorch.
-- You are encouraged to modify, extend, and experiment with the code to deepen your understanding.
+- Educational minimal implementation; not optimized.
+- Extend and experiment to deepen understanding.
 
 ---
 
